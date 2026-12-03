@@ -26,9 +26,9 @@
       ]
     }
   },
-  "originGitCommit": "e9f4e8c373430fcbe138d844aa0c022207ae188e",
+  "originGitCommit": "a2f01e4898f9321453ac55b9ce544a13a775ac8b",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github",
-  "sdkVersion": "2.4.0"
+  "sdkVersion": "2.4.1"
 }

@@ -182,7 +182,6 @@ class ActionsClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConfigurePropResponse:
         """
@@ -219,9 +218,6 @@ class ActionsClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -256,7 +252,6 @@ class ActionsClient:
             page=page,
             prev_context=prev_context,
             query=query,
-            platform_version=platform_version,
             request_options=request_options,
         )
         return _response.data
@@ -270,8 +265,6 @@ class ActionsClient:
         configured_props: typing.Optional[ConfiguredProps] = OMIT,
         dynamic_props_id: typing.Optional[str] = OMIT,
         stash_id: typing.Optional[RunActionOptsStashId] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
-        debug: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RunActionResponse:
         """
@@ -294,12 +287,6 @@ class ActionsClient:
             The ID for dynamic props
 
         stash_id : typing.Optional[RunActionOptsStashId]
-
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
-        debug : typing.Optional[bool]
-            Enable verbose debug logging for this execution. Defaults to false.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -330,8 +317,6 @@ class ActionsClient:
             configured_props=configured_props,
             dynamic_props_id=dynamic_props_id,
             stash_id=stash_id,
-            platform_version=platform_version,
-            debug=debug,
             request_options=request_options,
         )
         return _response.data
@@ -560,7 +545,6 @@ class AsyncActionsClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConfigurePropResponse:
         """
@@ -596,9 +580,6 @@ class AsyncActionsClient:
 
         query : typing.Optional[str]
             Search query for filtering options
-
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -642,7 +623,6 @@ class AsyncActionsClient:
             page=page,
             prev_context=prev_context,
             query=query,
-            platform_version=platform_version,
             request_options=request_options,
         )
         return _response.data
@@ -656,8 +636,6 @@ class AsyncActionsClient:
         configured_props: typing.Optional[ConfiguredProps] = OMIT,
         dynamic_props_id: typing.Optional[str] = OMIT,
         stash_id: typing.Optional[RunActionOptsStashId] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
-        debug: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RunActionResponse:
         """
@@ -680,12 +658,6 @@ class AsyncActionsClient:
             The ID for dynamic props
 
         stash_id : typing.Optional[RunActionOptsStashId]
-
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
-        debug : typing.Optional[bool]
-            Enable verbose debug logging for this execution. Defaults to false.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -724,8 +696,6 @@ class AsyncActionsClient:
             configured_props=configured_props,
             dynamic_props_id=dynamic_props_id,
             stash_id=stash_id,
-            platform_version=platform_version,
-            debug=debug,
             request_options=request_options,
         )
         return _response.data

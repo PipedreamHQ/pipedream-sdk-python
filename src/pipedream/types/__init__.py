@@ -7,6 +7,9 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .account import Account
+    from .account_created_event import AccountCreatedEvent
+    from .account_created_event_data import AccountCreatedEventData
+    from .account_created_event_data_workspace import AccountCreatedEventDataWorkspace
     from .account_credentials import AccountCredentials
     from .account_id import AccountId
     from .account_limit_reached import AccountLimitReached
@@ -18,6 +21,8 @@ if typing.TYPE_CHECKING:
     from .app_scope_labels import AppScopeLabels
     from .app_scope_profiles_item import AppScopeProfilesItem
     from .app_scope_profiles_item_name import AppScopeProfilesItemName
+    from .app_workday_official_oauth_app import AppWorkdayOfficialOauthApp
+    from .app_workday_official_oauth_app_scope_labels import AppWorkdayOfficialOauthAppScopeLabels
     from .backend_client_opts import BackendClientOpts
     from .bad_request_error_body import BadRequestErrorBody
     from .client_opts import ClientOpts
@@ -92,6 +97,8 @@ if typing.TYPE_CHECKING:
     from .emitter import Emitter
     from .emitter_type import EmitterType
     from .error_response import ErrorResponse
+    from .event_webhook import EventWebhook
+    from .event_webhook_with_signing_key import EventWebhookWithSigningKey
     from .external_user import ExternalUser
     from .facet_value import FacetValue
     from .facets_response import FacetsResponse
@@ -101,6 +108,8 @@ if typing.TYPE_CHECKING:
     from .get_apps_response import GetAppsResponse
     from .get_component_response import GetComponentResponse
     from .get_components_response import GetComponentsResponse
+    from .get_event_webhook_response import GetEventWebhookResponse
+    from .get_event_webhook_with_signing_key_response import GetEventWebhookWithSigningKeyResponse
     from .get_trigger_events_response import GetTriggerEventsResponse
     from .get_trigger_response import GetTriggerResponse
     from .get_trigger_webhooks_response import GetTriggerWebhooksResponse
@@ -121,6 +130,7 @@ if typing.TYPE_CHECKING:
     from .list_app_categories_response import ListAppCategoriesResponse
     from .list_app_overrides_response import ListAppOverridesResponse
     from .list_apps_response import ListAppsResponse
+    from .list_event_webhooks_response import ListEventWebhooksResponse
     from .list_oauth_apps_response import ListOauthAppsResponse
     from .list_projects_response import ListProjectsResponse
     from .oauth_app import OauthApp
@@ -160,6 +170,9 @@ if typing.TYPE_CHECKING:
     from .webhook_with_signing_key_delivery_backend import WebhookWithSigningKeyDeliveryBackend
 _dynamic_imports: typing.Dict[str, str] = {
     "Account": ".account",
+    "AccountCreatedEvent": ".account_created_event",
+    "AccountCreatedEventData": ".account_created_event_data",
+    "AccountCreatedEventDataWorkspace": ".account_created_event_data_workspace",
     "AccountCredentials": ".account_credentials",
     "AccountId": ".account_id",
     "AccountLimitReached": ".account_limit_reached",
@@ -171,6 +184,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AppScopeLabels": ".app_scope_labels",
     "AppScopeProfilesItem": ".app_scope_profiles_item",
     "AppScopeProfilesItemName": ".app_scope_profiles_item_name",
+    "AppWorkdayOfficialOauthApp": ".app_workday_official_oauth_app",
+    "AppWorkdayOfficialOauthAppScopeLabels": ".app_workday_official_oauth_app_scope_labels",
     "BackendClientOpts": ".backend_client_opts",
     "BadRequestErrorBody": ".bad_request_error_body",
     "ClientOpts": ".client_opts",
@@ -245,6 +260,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Emitter": ".emitter",
     "EmitterType": ".emitter_type",
     "ErrorResponse": ".error_response",
+    "EventWebhook": ".event_webhook",
+    "EventWebhookWithSigningKey": ".event_webhook_with_signing_key",
     "ExternalUser": ".external_user",
     "FacetValue": ".facet_value",
     "FacetsResponse": ".facets_response",
@@ -254,6 +271,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetAppsResponse": ".get_apps_response",
     "GetComponentResponse": ".get_component_response",
     "GetComponentsResponse": ".get_components_response",
+    "GetEventWebhookResponse": ".get_event_webhook_response",
+    "GetEventWebhookWithSigningKeyResponse": ".get_event_webhook_with_signing_key_response",
     "GetTriggerEventsResponse": ".get_trigger_events_response",
     "GetTriggerResponse": ".get_trigger_response",
     "GetTriggerWebhooksResponse": ".get_trigger_webhooks_response",
@@ -274,6 +293,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListAppCategoriesResponse": ".list_app_categories_response",
     "ListAppOverridesResponse": ".list_app_overrides_response",
     "ListAppsResponse": ".list_apps_response",
+    "ListEventWebhooksResponse": ".list_event_webhooks_response",
     "ListOauthAppsResponse": ".list_oauth_apps_response",
     "ListProjectsResponse": ".list_projects_response",
     "OauthApp": ".oauth_app",
@@ -337,6 +357,9 @@ def __dir__():
 
 __all__ = [
     "Account",
+    "AccountCreatedEvent",
+    "AccountCreatedEventData",
+    "AccountCreatedEventDataWorkspace",
     "AccountCredentials",
     "AccountId",
     "AccountLimitReached",
@@ -348,6 +371,8 @@ __all__ = [
     "AppScopeLabels",
     "AppScopeProfilesItem",
     "AppScopeProfilesItemName",
+    "AppWorkdayOfficialOauthApp",
+    "AppWorkdayOfficialOauthAppScopeLabels",
     "BackendClientOpts",
     "BadRequestErrorBody",
     "ClientOpts",
@@ -422,6 +447,8 @@ __all__ = [
     "Emitter",
     "EmitterType",
     "ErrorResponse",
+    "EventWebhook",
+    "EventWebhookWithSigningKey",
     "ExternalUser",
     "FacetValue",
     "FacetsResponse",
@@ -431,6 +458,8 @@ __all__ = [
     "GetAppsResponse",
     "GetComponentResponse",
     "GetComponentsResponse",
+    "GetEventWebhookResponse",
+    "GetEventWebhookWithSigningKeyResponse",
     "GetTriggerEventsResponse",
     "GetTriggerResponse",
     "GetTriggerWebhooksResponse",
@@ -451,6 +480,7 @@ __all__ = [
     "ListAppCategoriesResponse",
     "ListAppOverridesResponse",
     "ListAppsResponse",
+    "ListEventWebhooksResponse",
     "ListOauthAppsResponse",
     "ListProjectsResponse",
     "OauthApp",
