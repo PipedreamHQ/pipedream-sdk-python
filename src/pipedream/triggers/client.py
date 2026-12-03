@@ -257,7 +257,6 @@ class TriggersClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConfigurePropResponse:
         """
@@ -294,9 +293,6 @@ class TriggersClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -331,7 +327,6 @@ class TriggersClient:
             page=page,
             prev_context=prev_context,
             query=query,
-            platform_version=platform_version,
             request_options=request_options,
         )
         return _response.data
@@ -644,7 +639,6 @@ class AsyncTriggersClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConfigurePropResponse:
         """
@@ -680,9 +674,6 @@ class AsyncTriggersClient:
 
         query : typing.Optional[str]
             Search query for filtering options
-
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -726,7 +717,6 @@ class AsyncTriggersClient:
             page=page,
             prev_context=prev_context,
             query=query,
-            platform_version=platform_version,
             request_options=request_options,
         )
         return _response.data
