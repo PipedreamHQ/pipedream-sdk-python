@@ -21,6 +21,7 @@ if typing.TYPE_CHECKING:
     from .apps.client import AppsClient, AsyncAppsClient
     from .components.client import AsyncComponentsClient, ComponentsClient
     from .deployed_triggers.client import AsyncDeployedTriggersClient, DeployedTriggersClient
+    from .event_webhooks.client import AsyncEventWebhooksClient, EventWebhooksClient
     from .file_stash.client import AsyncFileStashClient, FileStashClient
     from .oauth_apps.client import AsyncOauthAppsClient, OauthAppsClient
     from .oauth_tokens.client import AsyncOauthTokensClient, OauthTokensClient
@@ -218,6 +219,7 @@ class Client:
         self._actions: typing.Optional[ActionsClient] = None
         self._triggers: typing.Optional[TriggersClient] = None
         self._deployed_triggers: typing.Optional[DeployedTriggersClient] = None
+        self._event_webhooks: typing.Optional[EventWebhooksClient] = None
         self._oauth_apps: typing.Optional[OauthAppsClient] = None
         self._project_environment: typing.Optional[ProjectEnvironmentClient] = None
         self._projects: typing.Optional[ProjectsClient] = None
@@ -291,6 +293,14 @@ class Client:
 
             self._deployed_triggers = DeployedTriggersClient(client_wrapper=self._client_wrapper)
         return self._deployed_triggers
+
+    @property
+    def event_webhooks(self):
+        if self._event_webhooks is None:
+            from .event_webhooks.client import EventWebhooksClient  # noqa: E402
+
+            self._event_webhooks = EventWebhooksClient(client_wrapper=self._client_wrapper)
+        return self._event_webhooks
 
     @property
     def oauth_apps(self):
@@ -565,6 +575,7 @@ class AsyncClient:
         self._actions: typing.Optional[AsyncActionsClient] = None
         self._triggers: typing.Optional[AsyncTriggersClient] = None
         self._deployed_triggers: typing.Optional[AsyncDeployedTriggersClient] = None
+        self._event_webhooks: typing.Optional[AsyncEventWebhooksClient] = None
         self._oauth_apps: typing.Optional[AsyncOauthAppsClient] = None
         self._project_environment: typing.Optional[AsyncProjectEnvironmentClient] = None
         self._projects: typing.Optional[AsyncProjectsClient] = None
@@ -638,6 +649,14 @@ class AsyncClient:
 
             self._deployed_triggers = AsyncDeployedTriggersClient(client_wrapper=self._client_wrapper)
         return self._deployed_triggers
+
+    @property
+    def event_webhooks(self):
+        if self._event_webhooks is None:
+            from .event_webhooks.client import AsyncEventWebhooksClient  # noqa: E402
+
+            self._event_webhooks = AsyncEventWebhooksClient(client_wrapper=self._client_wrapper)
+        return self._event_webhooks
 
     @property
     def oauth_apps(self):
