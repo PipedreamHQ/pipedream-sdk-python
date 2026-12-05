@@ -297,7 +297,6 @@ class RawActionsClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ConfigurePropResponse]:
         """
@@ -334,9 +333,6 @@ class RawActionsClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -361,7 +357,6 @@ class RawActionsClient:
                 "page": page,
                 "prev_context": prev_context,
                 "query": query,
-                "platform_version": platform_version,
             },
             headers={
                 "content-type": "application/json",
@@ -430,8 +425,6 @@ class RawActionsClient:
         configured_props: typing.Optional[ConfiguredProps] = OMIT,
         dynamic_props_id: typing.Optional[str] = OMIT,
         stash_id: typing.Optional[RunActionOptsStashId] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
-        debug: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[RunActionResponse]:
         """
@@ -455,12 +448,6 @@ class RawActionsClient:
 
         stash_id : typing.Optional[RunActionOptsStashId]
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
-        debug : typing.Optional[bool]
-            Enable verbose debug logging for this execution. Defaults to false.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -483,8 +470,6 @@ class RawActionsClient:
                 "stash_id": convert_and_respect_annotation_metadata(
                     object_=stash_id, annotation=RunActionOptsStashId, direction="write"
                 ),
-                "platform_version": platform_version,
-                "debug": debug,
             },
             headers={
                 "content-type": "application/json",
@@ -941,7 +926,6 @@ class AsyncRawActionsClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ConfigurePropResponse]:
         """
@@ -978,9 +962,6 @@ class AsyncRawActionsClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1005,7 +986,6 @@ class AsyncRawActionsClient:
                 "page": page,
                 "prev_context": prev_context,
                 "query": query,
-                "platform_version": platform_version,
             },
             headers={
                 "content-type": "application/json",
@@ -1074,8 +1054,6 @@ class AsyncRawActionsClient:
         configured_props: typing.Optional[ConfiguredProps] = OMIT,
         dynamic_props_id: typing.Optional[str] = OMIT,
         stash_id: typing.Optional[RunActionOptsStashId] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
-        debug: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[RunActionResponse]:
         """
@@ -1099,12 +1077,6 @@ class AsyncRawActionsClient:
 
         stash_id : typing.Optional[RunActionOptsStashId]
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
-        debug : typing.Optional[bool]
-            Enable verbose debug logging for this execution. Defaults to false.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1127,8 +1099,6 @@ class AsyncRawActionsClient:
                 "stash_id": convert_and_respect_annotation_metadata(
                     object_=stash_id, annotation=RunActionOptsStashId, direction="write"
                 ),
-                "platform_version": platform_version,
-                "debug": debug,
             },
             headers={
                 "content-type": "application/json",

@@ -302,7 +302,6 @@ class RawComponentsClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ConfigurePropResponse]:
         """
@@ -339,9 +338,6 @@ class RawComponentsClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -366,7 +362,6 @@ class RawComponentsClient:
                 "page": page,
                 "prev_context": prev_context,
                 "query": query,
-                "platform_version": platform_version,
             },
             headers={
                 "content-type": "application/json",
@@ -829,7 +824,6 @@ class AsyncRawComponentsClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ConfigurePropResponse]:
         """
@@ -866,9 +860,6 @@ class AsyncRawComponentsClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -893,7 +884,6 @@ class AsyncRawComponentsClient:
                 "page": page,
                 "prev_context": prev_context,
                 "query": query,
-                "platform_version": platform_version,
             },
             headers={
                 "content-type": "application/json",

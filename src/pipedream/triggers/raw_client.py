@@ -210,6 +210,17 @@ class RawTriggersClient:
                 )
                 _data = _parsed_response.data
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
@@ -398,7 +409,6 @@ class RawTriggersClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[ConfigurePropResponse]:
         """
@@ -435,9 +445,6 @@ class RawTriggersClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -462,7 +469,6 @@ class RawTriggersClient:
                 "page": page,
                 "prev_context": prev_context,
                 "query": query,
-                "platform_version": platform_version,
             },
             headers={
                 "content-type": "application/json",
@@ -829,6 +835,17 @@ class AsyncRawTriggersClient:
                 )
                 _data = _parsed_response.data
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
@@ -1020,7 +1037,6 @@ class AsyncRawTriggersClient:
         page: typing.Optional[float] = OMIT,
         prev_context: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         query: typing.Optional[str] = OMIT,
-        platform_version: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[ConfigurePropResponse]:
         """
@@ -1057,9 +1073,6 @@ class AsyncRawTriggersClient:
         query : typing.Optional[str]
             Search query for filtering options
 
-        platform_version : typing.Optional[str]
-            Pin a later platform version for the execution runtime. Honored only when strictly later than the current default.
-
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1084,7 +1097,6 @@ class AsyncRawTriggersClient:
                 "page": page,
                 "prev_context": prev_context,
                 "query": query,
-                "platform_version": platform_version,
             },
             headers={
                 "content-type": "application/json",
