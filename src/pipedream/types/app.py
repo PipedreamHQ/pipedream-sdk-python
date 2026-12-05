@@ -7,6 +7,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .app_auth_type import AppAuthType
 from .app_scope_labels import AppScopeLabels
 from .app_scope_profiles_item import AppScopeProfilesItem
+from .app_workday_official_oauth_app import AppWorkdayOfficialOauthApp
 
 
 class App(UniversalBaseModel):
@@ -63,6 +64,11 @@ class App(UniversalBaseModel):
     oauth_app_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     ID of the app's Pipedream official OAuth client, or null if the app doesn't use OAuth or has no official client. Useful for retrieving the OAuth client's `client_id` and redirect URI with the Retrieve OAuth client endpoint.
+    """
+
+    workday_official_oauth_app: typing.Optional[AppWorkdayOfficialOauthApp] = pydantic.Field(default=None)
+    """
+    The app's Workday-official OAuth client, with its scopes. Only present for Workday orgs; absent for all other orgs. Absent when the app has no enabled Workday-official client.
     """
 
     scopes: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
